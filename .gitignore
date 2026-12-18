@@ -34,3 +34,13 @@
 !/file-host.test.cjs
 !/Setup-File-Helper.ps1
 !/SETUP.md
+!/welcome.js
+!/welcome.test.cjs
+!/WindowsSetup.cs
+!/LocalReader.cs
+!/NativeHost.cs
+!/windows-setup.test.cjs
+!/native-host.test.cjs
+!/local-reader.test.cjs
+!/build-windows.py
+!/START-HERE.txt

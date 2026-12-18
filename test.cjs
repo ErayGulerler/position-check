@@ -5,6 +5,7 @@ const check=require('./check.js');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const manifest=JSON.parse(read('manifest.json'));
 assert.equal(manifest.incognito,'not_allowed');
+assert.equal(manifest.commands,undefined,'Do not bind a shortcut that conflicts with the browser');
 assert.deepEqual(manifest.permissions,['activeTab','scripting','alarms']);
 assert.deepEqual(manifest.background,{service_worker:'sync.js'});
 assert.deepEqual(manifest.host_permissions,['https://invest.revolut.com/*']);

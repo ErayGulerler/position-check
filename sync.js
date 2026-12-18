@@ -1,5 +1,6 @@
 'use strict';
 importScripts('file-store.js');
+importScripts('welcome.js');
 const HOME='https://invest.revolut.com/home';
 const POPUP=chrome.runtime.getURL('popup.html');
 const SETUP=chrome.runtime.getURL('setup.html');
@@ -205,7 +206,7 @@ async function handle(message,token){
 chrome.runtime.onMessage.addListener((message,sender,reply)=>{
   if(sender.id!==chrome.runtime.id||typeof message?.type!=='string')return;
   const popup=sender.url===POPUP&&!sender.tab;
-  const setup=[SETUP,SETUP+'#cloud',SETUP+'#local'].includes(sender.url)&&
+  const setup=[SETUP,SETUP+'#cloud',SETUP+'#local',SETUP+'#start'].includes(sender.url)&&
     (sender.frameId===0||sender.frameId===undefined);
   const source=sender.url===HOME&&sender.tab?.url===HOME&&sender.frameId===0;
   if(!((popup&&['state','cloud'].includes(message.type))||

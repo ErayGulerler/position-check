@@ -1,0 +1,41 @@
+POSITION CHECK   /   WINDOWS 2.1
+Local by default. Unofficial developer preview.
+
+1   Extract this entire ZIP into a private, permanent folder.
+    Keep Position-Check-Setup.exe beside the extension folder.
+
+2   Open your browser's Extensions page.
+    Brave   brave://extensions
+    Chrome  chrome://extensions
+    Edge    edge://extensions
+
+    Review the code before enabling Developer mode. Choose Load unpacked
+    and select the extension folder. Open or reload one Invest Home tab.
+
+3   Use the new welcome page. Local checks and manual AI drafts are ready.
+    For automatic snapshots, choose Set up file updates.
+
+    If your browser offers a file picker, choose a NEW Position-Check.json
+    in a private folder. You can skip the Windows program.
+
+    If your browser requests a helper, open Position-Check-Setup.exe.
+    Verify the extension ID against Manage files and choose Set up local file.
+    Back in the extension, choose Connect local file via helper and review
+    the browser permission. Check the last successful observation time.
+
+The optional program is unsigned. If Windows blocks it, leave protections
+in place and use checks and drafts, or a supported browser file picker.
+The program needs Windows with .NET Framework 4.8 and a local NTFS drive.
+No administrator account, PowerShell commands or Node installation required.
+
+A saved file contains unencrypted tickers, quantities, CFD directions and
+a timestamp. No trades, prices, balances or login details. Browser sleep,
+a locked account or incomplete data can pause updates. Verify freshness.
+
+Cloud sync is optional. Your own desktop drive app uploads the chosen file.
+Connecting an AI client is a separate step. To use a compatible desktop
+MCP client with the Windows helper, use Copy desktop MCP config in setup.
+Only grant access to software you trust.
+
+Setup and removal
+https://github.com/ErayGulerler/position-check/blob/v2.1.0/SETUP.md

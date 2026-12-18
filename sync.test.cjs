@@ -89,7 +89,7 @@ function harness(){
   h.restart=()=>{
     const context=vm.createContext({chrome,indexedDB,TextEncoder,crypto:webcrypto,
       importScripts:name=>{
-        assert.equal(name,'file-store.js');
+        assert.ok(['file-store.js','welcome.js'].includes(name));
         vm.runInContext(read(name),context);
       }});
     vm.runInContext(read('sync.js'),context);
@@ -113,6 +113,14 @@ function harness(){
   return h;
 }
 
+test('only the exact first-run route can use the welcome screen',async()=>{
+  const h=harness();
+  const start={...setup,url:url('setup.html#start')};
+  assert.equal((await h.send({type:'state'},start)).mode,'local');
+  for(const other of [{...start,frameId:2},{...start,url:start.url+'?x'},{...start,id:'different'}])
+    assert.equal(await h.send({type:'state'},other),undefined);
+  assert.equal(h.queries,0);
+});
 test('default local mode writes nothing and never queries Invest without a file',async()=>{
   const h=harness();
   h.events.install();h.events.start();

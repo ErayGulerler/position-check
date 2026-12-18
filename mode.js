@@ -36,7 +36,7 @@
       if (!linked && !hint) lines.push('Paused. Reconnect your file in Manage files.');
       lines.push('Check your drive app for upload status.');
     } else if (!state.cloudReady && !hint && !linked) {
-      lines.push('To sync, choose a private Google Drive or OneDrive folder during setup.');
+      lines.push('For automatic local file updates, choose Manage files.');
     }
     report(lines.join(' '), Boolean(stale || hint || (cloud && !linked)));
   }

@@ -6,6 +6,8 @@ const list=['.gitignore','README.md','SECURITY.md','manifest.json','check.js','s
 list.push('mode.js','mode.test.cjs','setup.html','setup.css','setup.js','setup.test.cjs',
  'file-store.js','sync.js','sync.test.cjs','local-mcp.cjs','local-mcp.test.cjs');
 list.push('file-host.cjs','file-host.test.cjs','Setup-File-Helper.ps1','SETUP.md');
+list.push('welcome.js','welcome.test.cjs','WindowsSetup.cs','LocalReader.cs','NativeHost.cs',
+ 'windows-setup.test.cjs','native-host.test.cjs','local-reader.test.cjs','build-windows.py','START-HERE.txt');
 const gate=text=>{
  const deny=[/[\w.+-]+@[\w-]+\.[\w.-]+/,/[a-z]:[\\/]users[\\/]/i,/\b\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d/,/["']quantity["']\s*:\s*["']\d/,/\b(?:Bearer\s+|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]+)/i,/\b\d{1,3}\.\d{6,}\b/,/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/];
  assert(!deny.some(p=>p.test(text)),'Possible private data. Do not publish until reviewed.');

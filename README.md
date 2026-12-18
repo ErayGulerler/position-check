@@ -1,22 +1,24 @@
 # Position Check
 
-**Check Revolut Invest locally, then choose what leaves your device.** Use a toolbar draft for ChatGPT, Claude or Gemini. Turn on one switch to keep a portfolio file updated in your own cloud folder.
+**Read your Revolut Invest positions locally. Share only the fields you choose.** Check one open Invest Home tab, prepare a draft in ChatGPT, Claude or Gemini, or opt in to a file that refreshes about every 15 minutes. A fresh install keeps checks in memory. It creates no holdings file and makes no cloud connection.
 
-Local mode is the default. A fresh install keeps checks in memory. It creates no holdings file and makes no cloud connection.
+[Windows bundle](https://github.com/ErayGulerler/position-check/releases/download/v2.1.0/Position-Check-Windows-2.1.0.zip) · [Extension only](https://github.com/ErayGulerler/position-check/releases/download/v2.1.0/Position-Check-2.1.0.zip) · [Setup](SETUP.md) · [Security](SECURITY.md)
 
-[Download the extension ZIP](https://github.com/ErayGulerler/position-check/releases/download/v2.0.0/Position-Check-2.0.0.zip) · [Release notes](https://github.com/ErayGulerler/position-check/releases/tag/v2.0.0) · [Security and privacy](SECURITY.md)
+**Developer preview 2.1.0** · Unofficial, for desktop Chromium 142+ browsers. The Windows program is unsigned. No independent audit or store listing. Review the release before using financial data. If Windows blocks the app, keep its protections in place and use the extension alone.
 
-**Developer preview · 2.0.0** · Designed for desktop Chrome, Edge and Brave based on Chromium 142 or newer. Unofficial. No store listing, independent audit or end-to-end certification. The release includes the source. Inspect it before allowing access to a financial site.
+## Start here
 
-## Set up once
+1. **Download once.** On Windows, extract the Windows bundle into a permanent private folder. It includes the extension and the optional setup app. Other platforms can use the extension-only ZIP.
+2. **Load the extension.** Open `brave://extensions`, `chrome://extensions` or `edge://extensions`. Review the contents before enabling **Developer mode**. Choose **Load unpacked** and select the folder containing `manifest.json`. In the Windows bundle this is the **extension** subfolder.
+3. **Follow the welcome page.** Open or reload one [Invest Home](https://invest.revolut.com/home) tab. Use the English USD All accounts view. Check counts from the Extensions menu. You can use local checks and drafts immediately.
 
-1. Download the ZIP. Extract it into a private folder you trust and keep the folder in place.
-2. Open `chrome://extensions`, `edge://extensions` or `brave://extensions`. Enable **Developer mode**, choose **Load unpacked** and select the extracted folder containing `manifest.json`. Remove older builds before testing.
-3. Open or reload [Revolut Invest Home](https://invest.revolut.com/home). Sign in yourself. Use the English USD **All accounts** view. Keep all position sections visible.
+For automatic snapshots, choose **Set up file updates**. Use the browser's file picker if offered. If the browser needs a helper, open **Position-Check-Setup.exe** beside the extension folder, check the detected ID and choose **Set up local file**. Back in the browser, choose **Connect local file via helper** and review the permission. No terminal commands, administrator access or Node installation are required for this Windows flow.
+
+Already using the 2.0 helper? Keep it if it works. Opening a second copy from a different folder changes the browser ID. The new installer will leave a previous registration alone. See [upgrading safely](SETUP.md#existing-installations).
 
 ## One switch for cloud sync
 
-**Sync portfolio to a cloud folder** starts off. Turn it on and choose a new Position-Check.json in a private folder already mirrored by your desktop drive app. Use a fresh folder and never overwrite an existing file in the save dialog. If your browser lacks the picker, see the optional [Windows helper](SETUP.md). Without a compatible file connection, local checks and drafts still work.
+**Sync portfolio to a cloud folder** starts off. Turn it on and choose a new Position-Check.json in a private folder already mirrored by your desktop drive app. Use a fresh folder and never overwrite an existing file in the save dialog. If your browser lacks the picker, first use **Add cloud folder** in the [Windows setup app](SETUP.md). Without a compatible file connection, local checks and drafts still work.
 
 | Mode | What happens |
 | --- | --- |
@@ -31,7 +33,7 @@ Local mode is the default. A fresh install keeps checks in memory. It creates no
 ## Ask a question with the toolbar
 
 1. Open a blank [ChatGPT](https://chatgpt.com/), [Claude](https://claude.ai/new) or [Gemini](https://gemini.google.com/app) conversation in the same window as **one** Invest Home tab.
-2. Open Position Check from the toolbar or press **Alt+Shift+P** if the shortcut is available. Compare the row counts with the account you intend to use.
+2. Open Position Check from the Extensions menu. Pin it for faster access. Compare the row counts with the account you intend to use.
 3. Leave **Include quantities** off for tickers and CFD directions only. Choose **Add to draft** when you trust the destination. Edit the question and send it yourself.
 
 **The AI site can receive and store draft text as soon as it is inserted.** Check the account, conversation and any sharing settings first. A local check never pushes changes to an existing chat. Repeat Add to draft in an empty composer for an updated snapshot.
@@ -57,7 +59,7 @@ Draft quantities are decimal strings when enabled. Saved files always include qu
 
 ## Try it without brokerage access
 
-Download [Position-Check.html](https://github.com/ErayGulerler/position-check/releases/download/v2.0.0/Position-Check.html), open it locally and click **Try example**. It also accepts a UTF-8 holdings CSV with Ticker and Quantity columns. This separate tool can prepare data for manual copy without extension permissions. It never reads a broker tab.
+Download [Position-Check.html](https://github.com/ErayGulerler/position-check/releases/download/v2.1.0/Position-Check.html), open it locally and click **Try example**. It also accepts a UTF-8 holdings CSV with Ticker and Quantity columns. This separate tool can prepare data for manual copy without extension permissions. It never reads a broker tab.
 
 To see how failed checks clear results, open `demo.html` from the source tree. Its fictional examples include a missing holding, a locked session and updated prices. Neither offline demo is a live account.
 
@@ -71,14 +73,18 @@ node connect.test.cjs
 node offline.test.cjs
 node mode.test.cjs
 node setup.test.cjs
+node welcome.test.cjs
 node sync.test.cjs
 node file-host.test.cjs
 node local-mcp.test.cjs
+node windows-setup.test.cjs
+node native-host.test.cjs
+node local-reader.test.cjs
 node verify.cjs
 ```
 
 The tests cover synthetic page reads, a simulated popup, composer guards, invalid CSVs, privacy controls and source checks. They do not authenticate with a broker or send messages to AI services. For manual testing, use a test account and a private empty chat. Watch the automatic check time advance after 15 minutes. Test preservation of an existing draft before using any personal holdings.
 
-The extension package contains the manifest, icon, popup, setup page, content scripts and sync worker. The Windows helper and MCP reader are separate downloads. The optional snapshot.cjs development utility prints a detailed report from standard input. Use synthetic data with it.
+The extension package contains the manifest, icon, popup, setup page, content scripts and sync worker. The Windows ZIP adds an optional graphical installer that includes the writer and a local-only MCP reader. Its Windows tests use synthetic files and an in-memory registry. Build both ZIPs on Windows with Python 3.9+ and .NET Framework 4.8 using `python build-windows.py ../dist` into a fresh output directory. The script compiles from source and verifies the archive contents. The older optional Node reader remains available in source for other systems. The optional snapshot.cjs development utility prints a detailed report from standard input. Use synthetic data with it.
 
 Position Check is independent of Revolut, OpenAI, Anthropic, Google, Microsoft and Brave.
