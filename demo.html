@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Position Check · Offline demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142f32;background:#f2f5ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(920px,92%);margin:clamp(20px,5vh,64px) auto}
+header,.hero,.row,.check{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,4vw,27px);letter-spacing:-.9px;display:flex;align-items:center;gap:10px}
+svg{width:34px;height:34px;flex-shrink:0}
+.tag,.label{font:600 12px/1.5 'Consolas',monospace;text-transform:uppercase;letter-spacing:1px}
+.tag{color:#23534a;background:#dcebe1;padding:6px 11px;border-radius:6px}
+.intro,footer{color:#455e5d;font-size:14px}
+.intro{margin:12px 0 18px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+button{color:#153834;background:white;border:1px solid #aebfb7;min-height:44px;padding:8px 17px;border-radius:9px;font:600 14px system-ui;cursor:pointer}
+button[aria-pressed=true]{color:#fff;background:#126350;border-color:#126350}
+button:hover{box-shadow:0 0 0 2px #b0c9bd}
+button:focus-visible{outline:3px solid #1563aa;outline-offset:3px}
+.card{background:#fff;border:1px solid #d5ded8;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #17372d06}
+.hero{padding:27px 34px;background:#102f32;color:#fff;flex-wrap:wrap}
+.hero .label{color:#b4d7cc}
+#total{font-size:clamp(32px,6vw,57px);font-weight:550;letter-spacing:-.045em;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums}
+.status{text-align:right}
+#state{color:#95edc5;font-weight:650;font-size:17px}
+#state.warn{color:#ffd39e}
+#stamp{color:#c3d6d5;font-size:13px}
+.summary,.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:22px 34px}
+.summary{background:#f8faf7;border-bottom:1px solid #e1e9e4}
+.summary .label{color:#42645e}
+.metric{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.metric strong{font-size:26px;line-height:1.35;font-weight:620;font-variant-numeric:tabular-nums}
+.metric span{font-size:14px;color:#496461}
+h2{font-size:17px;letter-spacing:-.25px;margin-bottom:13px}
+.row,.check{font-size:14px;padding:9px 0;border-top:1px solid #e5ebe8}
+.row strong,.check strong{font-variant-numeric:tabular-nums;font-weight:600}
+.check strong{color:#10654c}
+.check.warn strong{color:#984806}
+.check.skip strong{color:#546666}
+#empty{font-size:14px;padding:15px 0;color:#496461}
+#reason{color:#315451;background:#f8faf7;border-top:1px solid #e1e9e4;padding:16px 34px;font-size:14px}
+footer{margin-top:16px}
+@media(max-width:670px){
+header{flex-wrap:wrap}.hero,.summary,.grid,#reason{padding:20px}.grid{grid-template-columns:1fr;gap:18px}
+.summary{gap:16px}.metric{display:block}.metric strong{display:block;font-size:21px}
+.controls{display:grid;grid-template-columns:1fr 1fr}button{padding:8px}
+.status{text-align:left}.hero{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:380px){.summary{grid-template-columns:1fr}.metric{display:flex}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#126350"/><path d="M8 19l7 7 13-16" fill="none" stroke="#adf5cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Position Check</h1>
+<span class="tag">Offline demo · Synthetic data</span>
+</header>
+<p class="intro">Try a missing holding or a locked session to see when Position Check clears the results.</p>
+<div class="controls" role="group" aria-label="Choose a test scenario">
+<button type="button" data-test="valid" aria-pressed="true">Complete view</button>
+<button type="button" data-test="partial" aria-pressed="false">Missing holding</button>
+<button type="button" data-test="expired" aria-pressed="false">Locked session</button>
+<button type="button" data-test="update" aria-pressed="false">Updated prices</button>
+</div>
+<noscript>This offline demo requires JavaScript.</noscript>
+<section class="card" aria-label="Simulated portfolio check">
+<div class="hero">
+<div><div class="label">All accounts · USD</div><div id="total">—</div></div>
+<div class="status" role="status" aria-atomic="true"><div id="state"></div><div id="stamp"></div></div>
+</div>
+<div class="summary">
+<div><div class="label">Brokerage</div><div class="metric"><strong id="broker">—</strong><span id="stocks"></span></div></div>
+<div><div class="label">CFD account</div><div class="metric"><strong id="cfd">—</strong><span id="contracts"></span></div></div>
+</div>
+<div class="grid">
+<div><h2>Brokerage breakdown</h2><div id="assets"></div><p id="empty" hidden>Holdings and cash balances are hidden.</p></div>
+<div><h2>Validation results</h2><div id="checks"></div></div>
+</div>
+<p id="reason"></p>
+</section>
+<footer>These fictional amounts illustrate the checks. The extension shows counts for visible rows, excluding cash. Matching account totals cannot confirm that every CFD row is visible.</footer>
+</main>
+<script src="check.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

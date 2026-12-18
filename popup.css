@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light;
+  --navy: #102539;
+  --teal: #006b5b;
+  --muted: #465e6e;
+  --line: #d7e3e7;
+  --surface: #f4f8fa;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  width: 380px;
+  background: var(--surface);
+  color: var(--navy);
+  font: 14px/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 20px;
+  color: white;
+  background: var(--navy);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -.4px;
+}
+header::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background:
+    linear-gradient(#85efcd 0 0) left bottom / 5px 46%,
+    linear-gradient(#85efcd 0 0) center bottom / 5px 72%,
+    linear-gradient(#85efcd 0 0) right bottom / 5px 100%;
+  background-repeat: no-repeat;
+}
+header span {
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid #38605f;
+  border-radius: 20px;
+  background: #193b44;
+  color: #a4f6df;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+main {
+  background: white;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--line);
+}
+#state { font-size: 16px; font-weight: 650; letter-spacing: -.2px }
+main:has(#counts:not([hidden])) #state { color: var(--teal) }
+main:has(#counts:not([hidden])) #state::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 6px;
+  margin: 0 10px 4px 1px;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg);
+}
+#counts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 12px;
+  padding: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+#counts div { padding: 0 16px; color: var(--muted); font-size: 13px; font-weight: 500 }
+#counts div + div { border-left: 1px solid #cbdbe1 }
+#counts b {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--navy);
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.8px;
+}
+p, footer { color: var(--muted); font-size: 12.5px; line-height: 1.5 }
+p { margin: 9px 0 0; overflow-wrap: anywhere }
+p:empty { display: none }
+#controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 15px;
+}
+button {
+  min-height: 38px;
+  padding: 7px 8px;
+  color: var(--navy);
+  background: white;
+  border: 1px solid #b5c8d1;
+  border-radius: 8px;
+  font: 600 13px/1.35 system-ui, sans-serif;
+  cursor: pointer;
+}
+button:hover:enabled { background: #eef5f7; border-color: #768f9e }
+button:disabled { background: var(--surface); color: #637381; border-color: var(--line); cursor: default }
+button:focus-visible, textarea:focus-visible { outline: 3px solid #1267ae; outline-offset: 2px }
+button:active:enabled { transform: translateY(1px) }
+#refresh, #copy { color: white; background: var(--teal); border-color: var(--teal) }
+#refresh:hover:enabled, #copy:hover:enabled { background: #005348 }
+#show { grid-column: 1 / -1; color: var(--teal); background: #ecf8f4; border-color: #baded4 }
+#show:hover { background: #dbf1e9 }
+#controls:has(#copy:not([hidden])) #show { grid-column: auto }
+#controls:has(#copy:not([hidden])) #refresh { background: var(--navy); border-color: var(--navy) }
+main > #copy { margin-top: 8px; width: 100% }
+#copyState { grid-column: 1 / -1; font-weight: 500 }
+#controls #copyState { margin: 0 }
+textarea {
+  display: block;
+  width: 100%;
+  height: 114px;
+  margin-top: 11px;
+  padding: 10px 12px;
+  resize: none;
+  border: 1px solid #b5c8d1;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--navy);
+  font: 12px/1.5 ui-monospace, Consolas, monospace;
+}
+footer { padding: 12px 20px 14px }
+#ai { margin-top:14px; padding-top:14px; border-top:1px solid var(--line) }
+#ai label { display:flex; align-items:center; gap:7px; font-weight:600 }
+#sizes { width:16px; height:16px; accent-color:var(--teal) }
+#insert { margin-top:13px; width:100% }
+#insert:enabled { color:white; background:var(--teal); border-color:var(--teal) }
+#insert:hover:enabled { background:#005348 }
+#result { font-weight:600; color:var(--navy) }
+@media (forced-colors: active) {
+  header::before { display: none }
+  button { border-color: ButtonText }
+}

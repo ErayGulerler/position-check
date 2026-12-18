@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pIYOe+vURnegFmfZ6VBoao1uS34BQZ4HfaRs7pBjtAU='; style-src 'sha256-nvJ33Wy+0eLHleVS2hzgnrOl5t28+wDKQCMELVksrEg='; connect-src 'none'; img-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>Position Check · Holdings CSV</title>
+<style>
+:root{color-scheme:light;--navy:#112b43;--teal:#086654;--muted:#486277;--line:#d6e1e7;--mint:#e3f6ed}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--navy);background:#f2f6f8;font:16px/1.53 system-ui,-apple-system,sans-serif}
+main{width:min(980px,92%);margin:clamp(18px,4vh,46px) auto}
+header,.brand,.badge,.buttons,.review-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.review-head{justify-content:space-between}
+.brand{font-size:23px;font-weight:720;letter-spacing:-.7px;gap:9px}
+.badge{font-size:13px;font-weight:650;color:var(--teal);background:var(--mint);border-radius:24px;padding:7px 13px;gap:7px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4.4vw,45px);letter-spacing:-.043em;font-weight:690;line-height:1.13}
+h2{font-size:20px;letter-spacing:-.4px;line-height:1.28}
+.intro{margin:clamp(28px,5vh,50px) 0 25px}
+.intro p,.hint,.note,footer{color:var(--muted)}
+.intro p{margin-top:11px;max-width:70ch}
+.panels{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 6px 20px #17314c06}
+#drop{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:35px 22px;text-align:center;border:2px dashed #99b4be;gap:14px}
+#drop.over{border-color:var(--teal);background:var(--mint)}
+#drop h2{font-size:24px;letter-spacing:-.7px}
+#drop p{max-width:37ch}
+#drop .buttons{justify-content:center;margin:6px 0}
+#drop .hint{font-size:13px}
+button{color:var(--navy);background:white;border:1px solid #aebfcf;min-height:44px;padding:11px 17px;border-radius:10px;font:650 15px system-ui;cursor:pointer}
+button.primary{color:white;background:var(--teal);border-color:var(--teal)}
+button:hover{box-shadow:0 0 0 3px #d0e7e3}
+button:focus-visible,summary:focus-visible,textarea:focus-visible,.table-wrap:focus-visible{outline:3px solid #226ac2;outline-offset:3px}
+button:disabled{opacity:.7;cursor:progress}
+.note,.hint,details,footer{font-size:14px}
+.note{margin-top:10px}
+.table-wrap{overflow:auto;max-height:42vh;border:1px solid var(--line);border-radius:11px;margin:17px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font:14px/1.55 ui-monospace,Consolas,monospace}
+td,th{padding:10px 14px;white-space:nowrap}
+td{border-top:1px solid #e6ecf0}
+th{background:var(--navy);color:#fff;font-weight:600;position:sticky;top:0}
+td:nth-child(2),th:nth-child(2){text-align:right}
+tr:nth-child(even) td{background:#f6fafb}
+summary{cursor:pointer;color:var(--teal);font-weight:650;padding:9px 0}
+details{margin-top:10px}
+ul{padding-left:20px;color:var(--muted);margin:0}
+li+li{margin-top:8px}
+#message:not(:empty){border-radius:10px;background:var(--mint);color:#085742;padding:14px 18px;font-size:15px;margin-bottom:16px}
+#message.error:not(:empty){background:#ffede1;color:#823409}
+#review h1{font-size:clamp(24px,4vw,35px)}
+#review{margin-top:26px}
+#review-headline{outline:none}
+#review .badge{width:fit-content;margin-bottom:8px}
+#review .buttons{margin-top:16px}
+#copy-status:not(:empty){margin-top:12px;color:var(--teal);font-weight:600;font-size:14px}
+textarea{width:100%;display:block;min-height:190px;padding:14px;resize:vertical;border-radius:9px;border:1px solid var(--line);font:14px/1.5 ui-monospace,Consolas,monospace;background:#f7fafb;color:var(--navy)}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:760px){.panels{grid-template-columns:1fr}.card{padding:20px}#drop{padding:26px 15px}.intro{margin:24px 0}.brand{font-size:20px}.badge{font-size:12px}}
+@media(max-width:460px){.card{padding:15px}.buttons{width:100%;gap:9px}.buttons button{flex:1 1 130px;padding-inline:9px}td,th{padding:9px 8px}table{font-size:13px}.brand{font-size:19px}.badge{padding:6px 9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#112b43"/><path d="M8 19l7 7 13-16" fill="none" stroke="#77e6ba" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Position Check
+</div>
+<div class="badge">
+<svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 1 1 6 0v2m-3 3v3"/></svg>
+Works offline
+</div>
+</header>
+<noscript>Enable JavaScript to process a local CSV. This file works without an internet connection.</noscript>
+<section id="start" aria-labelledby="headline">
+<div class="intro">
+<h1 id="headline">Prepare your holdings for ChatGPT</h1>
+<p>Choose a holdings CSV, review the positions, then decide what to copy. Your file stays on this device.</p>
+</div>
+<div role="alert" id="message"></div>
+<div class="panels">
+<div class="card" id="drop">
+<svg width="78" height="78" fill="none" viewBox="0 0 80 80" aria-hidden="true">
+<circle cx="40" cy="40" r="40" fill="#e3f6ed"/>
+<path d="M24 19h22l11 11v31H24z" fill="#fff" stroke="#086654" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M46 19v12h11M31 38h19M31 45h19M31 52h19M39 38v14" stroke="#086654" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<h2>Drop a CSV here</h2>
+<p class="note">Use a snapshot of current holdings with one row per position. Trade histories and statements need conversion first.</p>
+<input hidden id="file" type="file" accept=".csv,text/csv" autocomplete="off" aria-label="Holdings CSV">
+<div class="buttons">
+<button type="button" class="primary" id="choose">Choose CSV</button>
+<button type="button" id="example">Try example</button>
+</div>
+<p class="hint">UTF-8 · Up to 1 MiB and 5,000 positions</p>
+<button type="button" id="cancel" hidden>Cancel import</button>
+</div>
+<div class="card">
+<h2>CSV format</h2>
+<p class="note">Include a header row. Use commas or semicolons between fields.</p>
+<div class="table-wrap">
+<table aria-label="Fictional example CSV">
+<thead><tr><th scope="col">Ticker</th><th scope="col">Quantity</th><th scope="col">Direction</th></tr></thead>
+<tbody><tr><td>DEMO-A</td><td>12.75</td><td></td></tr><tr><td>DEMO-B</td><td>3</td><td></td></tr><tr><td>DEMO-C</td><td>0.625</td><td>Sell</td></tr></tbody>
+</table>
+</div>
+<p class="note"><strong>Ticker</strong> or <strong>Symbol</strong> and <strong>Quantity</strong> or <strong>Shares</strong> are required. <strong>Direction</strong> or <strong>Side</strong> is optional.</p>
+<details>
+<summary>Supported fields and limits</summary>
+<ul>
+<li>Column order and capitalization can vary. Quoted cells and escaped double quotes are supported.</li>
+<li>Tickers allow up to 25 ASCII letters and digits with single internal dots, slashes, dashes or underscores. An optional :CFD suffix is allowed. Letters become uppercase.</li>
+<li>Use positive quantities with a decimal point, up to 15 digits before it and 18 after. Omit grouping separators, units and exponents.</li>
+<li>Leave direction blank or use Buy, Sell, Long or Short. Long becomes Buy and Short becomes Sell. Check each direction before copying.</li>
+<li>Use one row per ticker. Separate Buy and Sell positions for the same ticker are allowed. Combine duplicate lots first.</li>
+<li>Extra columns are discarded only when named Name, Value, Average price, Avg price, Currency, Cost basis, Market value, Current price, Price, Allocation, Asset, Type, Exchange, Sector or Unrealized P&amp;L. Remove other columns before importing.</li>
+<li>Use at most 4,096 characters per field. Column names alone cannot prove that a file contains current positions.</li>
+</ul>
+</details>
+</div>
+</div>
+</section>
+<section class="card" id="review" aria-labelledby="review-headline" hidden>
+<div class="review-head">
+<div>
+<div class="badge" id="source"></div>
+<h1 tabindex="-1" id="review-headline">Review positions</h1>
+</div>
+<button type="button" id="clear">Clear &amp; start over</button>
+</div>
+<p class="note">Check these rows against your holdings. The copy includes only tickers, quantities and any directions shown.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Imported holdings">
+<table aria-label="Positions to copy">
+<thead><tr><th scope="col">Ticker</th><th scope="col">Quantity</th><th scope="col" id="direction">Direction</th></tr></thead>
+<tbody id="positions"></tbody>
+</table>
+</div>
+<div class="buttons">
+<button type="button" class="primary" id="copy">Copy JSON for ChatGPT</button>
+<button type="button" id="select">Select text</button>
+</div>
+<p class="note">Copying puts positions on your system clipboard, which may sync across devices. Paste into ChatGPT yourself only if you want to share them.</p>
+<p role="status" id="copy-status"></p>
+<details id="preview">
+<summary>See the exact JSON</summary>
+<textarea readonly spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" id="output" aria-label="Positions as JSON"></textarea>
+</details>
+</section>
+<footer>This page works with a file you choose. It does not sign in to a broker, connect to ChatGPT or save a portfolio. Clearing the page leaves your original file and system clipboard unchanged.</footer>
+</main>
+<script>
+'use strict';
+
+const MAX_BYTES = 1024 * 1024;
+const MAX_POSITIONS = 5000;
+
+function invalid(message) {
+  throw new Error(message);
+}
+
+// State-machine CSV reader. Quoted newlines belong to the same logical row.
+function csvRows(text) {
+  if (typeof text !== 'string' || !text.length) invalid('Choose a non-empty CSV file.');
+  if (text.length > MAX_BYTES) invalid('The CSV exceeds 1 MiB.');
+  let bytes = 0;
+  for (const ch of text) {
+    const n = ch.codePointAt(0);
+    if ((n < 32 && n !== 10 && n !== 13) || n === 127 || (n >= 0xd800 && n <= 0xdfff)) {
+      invalid('Unsupported characters. Use a UTF-8 CSV with commas or semicolons.');
+    }
+    bytes += n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4;
+    if (bytes > MAX_BYTES) invalid('The CSV exceeds 1 MiB.');
+  }
+  text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const header = text.match(/[^\n]+/)?.[0] || '';
+  if (header.includes(',') === header.includes(';')) {
+    invalid('The header needs one separator type. Use commas or semicolons.');
+  }
+  const delimiter = header.includes(';') ? ';' : ',';
+  const rows = [];
+  let row = [], field = '', state = 'start';
+  for (let i = 0; i <= text.length; i++) {
+    const c = i === text.length ? '\n' : text[i];
+    if (state === 'quoted') {
+      if (i === text.length) invalid('Unclosed quote in row ' + (rows.length + 1) + '.');
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else state = 'closed';
+      } else field += c;
+    } else if (c === delimiter || c === '\n') {
+      if (c === '\n' && !row.length && state === 'start') continue;
+      row.push(field);
+      if (row.length > 18) invalid('Too many columns. Keep only the supported fields.');
+      field = '';
+      state = 'start';
+      if (c === '\n') {
+        rows.push(row);
+        if (rows.length > MAX_POSITIONS + 1) invalid('The CSV exceeds 5,000 positions.');
+        row = [];
+      }
+    } else if (state === 'closed' || (c === '"' && state !== 'start')) {
+      invalid('Invalid quoting in row ' + (rows.length + 1) + '.');
+    } else if (c === '"') {
+      state = 'quoted';
+    } else {
+      state = 'plain';
+      field += c;
+    }
+    if (field.length > 4096) invalid('A field exceeds 4,096 characters.');
+  }
+  return rows;
+}
+
+// Return only canonical fields. Never include a filename or raw cell in an error.
+function parseHoldings(text) {
+  const [headers, ...rows] = csvRows(text);
+  if (!headers || !rows.length) invalid('Include a header and at least one holding.');
+  const aliases = new Map([
+    ['ticker','ticker'], ['symbol','ticker'], ['quantity','quantity'], ['shares','quantity'],
+    ['direction','direction'], ['side','direction']
+  ]);
+  const ignored = new Set([
+    'name', 'value', 'average price', 'avg price', 'currency', 'cost basis', 'market value',
+    'current price', 'price', 'allocation', 'asset', 'type', 'exchange', 'sector', 'unrealized p&l'
+  ]);
+  const columns = new Map();
+  headers.forEach((value, i) => {
+    const key = value.trim().toLowerCase().replace(/ +/g, ' ');
+    const column = aliases.get(key) || key;
+    if (!aliases.has(key) && !ignored.has(key)) {
+      invalid('Unsupported column ' + (i + 1) + '. Check the supported fields and use a holdings snapshot.');
+    }
+    if (columns.has(column)) invalid('Duplicate or ambiguous header in column ' + (i + 1) + '.');
+    columns.set(column, i);
+  });
+  if (!columns.has('ticker') || !columns.has('quantity')) {
+    invalid('Include Ticker or Symbol and Quantity or Shares.');
+  }
+
+  const sides = new Map([['buy','Buy'], ['long','Buy'], ['sell','Sell'], ['short','Sell']]);
+  const seen = new Map();
+  const positions = rows.map((row, i) => {
+    const fail = reason => invalid('Row ' + (i + 2) + ' ' + reason);
+    if (row.length !== headers.length) fail('has the wrong number of fields.');
+    const cell = key => (row[columns.get(key)] || '').replace(/^ +| +$/g, '');
+    const symbol = cell('ticker');
+    if (symbol.length > 29 || !/^[a-z0-9]+(?:[./_-][a-z0-9]+)*(?::cfd)?$/i.test(symbol) ||
+        symbol.split(':')[0].length > 25) fail('has an unsupported ticker.');
+    const ticker = symbol.toUpperCase();
+    const raw = cell('quantity');
+    if (!/^(?:\d{1,15}(?:\.\d{1,18})?|\.\d{1,18})$/.test(raw) || !/[1-9]/.test(raw)) {
+      fail('needs a positive quantity with a decimal point for fractions.');
+    }
+    // Preserve fractional precision and trailing zeros without floating-point conversion.
+    const quantity = raw.startsWith('.') ? '0' + raw : raw.replace(/^0+(?=\d)/, '');
+    const side = cell('direction').toLowerCase();
+    if (side && !sides.has(side)) fail('needs Buy, Sell, Long, Short or a blank direction.');
+    const direction = sides.get(side);
+    const previous = seen.get(ticker) || new Set();
+    if (previous.size && (!direction || previous.has(undefined) || previous.has(direction))) {
+      fail('repeats a position. Combine lots before importing.');
+    }
+    previous.add(direction);
+    seen.set(ticker, previous);
+    return direction ? {ticker, quantity, direction} : {ticker, quantity};
+  });
+  return {positions};
+}
+
+function setup() {
+  const el = id => document.getElementById(id);
+  const example = 'Ticker,Quantity,Direction\nDEMO-A,12.75,\nDEMO-B,3,\nDEMO-C,0.625,Sell';
+  let generation = 0;
+
+  // Discard any prior result and invalidate late file or clipboard completions.
+  function reset() {
+    generation++;
+    el('file').value = '';
+    el('output').value = '';
+    el('positions').replaceChildren();
+    el('source').textContent = '';
+    el('review-headline').textContent = 'Review positions';
+    el('copy-status').textContent = '';
+    el('message').textContent = '';
+    el('message').className = '';
+    el('preview').open = false;
+    el('copy').disabled = false;
+    el('cancel').hidden = true;
+    el('review').hidden = true;
+    el('start').hidden = false;
+    el('drop').classList.remove('over');
+    return generation;
+  }
+  function showError(reason) {
+    reset();
+    el('message').className = 'error';
+    el('message').textContent = reason;
+  }
+  function review(text, isExample) {
+    let result;
+    try { result = parseHoldings(text); }
+    catch (error) { showError(error.message); return; }
+    const rows = document.createDocumentFragment();
+    const hasDirection = result.positions.some(p => p.direction);
+    for (const position of result.positions) {
+      const row = document.createElement('tr');
+      const values = [position.ticker, position.quantity];
+      if (hasDirection) values.push(position.direction || '—');
+      for (const value of values) {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        row.append(cell);
+      }
+      rows.append(row);
+    }
+    el('direction').hidden = !hasDirection;
+    el('positions').replaceChildren(rows);
+    el('output').value = JSON.stringify(result, null, 2);
+    el('source').textContent = isExample ? 'Fictional example' : 'Local CSV';
+    const n = result.positions.length;
+    el('review-headline').textContent = 'Review ' + n + (n === 1 ? ' position' : ' positions');
+    el('message').textContent = '';
+    el('start').hidden = true;
+    el('review').hidden = false;
+    el('review-headline').focus();
+  }
+  async function importCSV(files) {
+    // Copy the File reference before clearing the live FileList.
+    const file = files?.length === 1 ? files[0] : null;
+    const token = reset();
+    if (!file || !/\.csv$/i.test(file.name)) return showError('Choose a single .csv file.');
+    if (!file.size || file.size > MAX_BYTES) return showError('Choose a non-empty CSV up to 1 MiB.');
+    el('message').textContent = 'Reading the CSV on this device…';
+    el('cancel').hidden = false;
+    try {
+      const bytes = await file.arrayBuffer();
+      if (token !== generation) return;
+      const text = new TextDecoder('utf-8', {fatal:true}).decode(bytes);
+      review(text, false);
+    } catch {
+      if (token === generation) showError('Unable to read the file. Choose a UTF-8 CSV and try again.');
+    }
+  }
+  function selectText() {
+    if (!el('output').value) return;
+    el('preview').open = true;
+    el('output').focus();
+    el('output').select();
+    el('output').setSelectionRange(0, el('output').value.length);
+    el('copy-status').textContent = 'Use Copy on your device or press Ctrl+C or ⌘C to copy the selected text.';
+  }
+  el('copy').addEventListener('click', async () => {
+    const token = generation;
+    if (!el('output').value) return;
+    el('copy').disabled = true;
+    try {
+      await navigator.clipboard.writeText(el('output').value);
+      if (token === generation) el('copy-status').textContent = 'Copied. Paste into a chat when you’re ready.';
+    } catch {
+      if (token === generation) selectText();
+    } finally {
+      if (token === generation) el('copy').disabled = false;
+    }
+  });
+  el('select').addEventListener('click', selectText);
+  el('choose').addEventListener('click', () => el('file').click());
+  el('file').addEventListener('change', event => importCSV(event.target.files));
+  el('example').addEventListener('click', () => { reset(); review(example, true); });
+  for (const id of ['clear', 'cancel']) {
+    el(id).addEventListener('click', () => { reset(); el('choose').focus(); });
+  }
+  document.addEventListener('dragover', event => {
+    event.preventDefault();
+    el('drop').classList.toggle('over', el('drop').contains(event.target));
+  });
+  document.addEventListener('dragleave', () => el('drop').classList.remove('over'));
+  document.addEventListener('drop', event => {
+    event.preventDefault();
+    el('drop').classList.remove('over');
+    if (el('drop').contains(event.target)) importCSV(event.dataTransfer?.files);
+  });
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('pageshow', event => { if (event.persisted) reset(); });
+  reset();
+}
+if (typeof document !== 'undefined') setup();
+</script>
+</body>
+</html>

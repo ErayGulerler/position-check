@@ -1,0 +1,21 @@
+# This project carries only code and synthetic test inputs. Allowlist files individually.
+*
+!/.gitignore
+!/README.md
+!/SECURITY.md
+!/manifest.json
+!/read.js
+!/check.js
+!/popup.html
+!/popup.js
+!/popup.css
+!/test.cjs
+!/demo.html
+!/demo.js
+!/verify.cjs
+!/snapshot.cjs
+!/Position-Check.html
+!/offline.test.cjs
+!/icon.png
+!/connect.js
+!/connect.test.cjs

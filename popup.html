@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Position Check</title><link rel="stylesheet" href="popup.css"></head>
+<body><header>Position Check <span id="badge">LOCAL</span></header>
+<main><div id="state" role="status">Checking active tab…</div>
+<section id="counts" hidden><div><b id="stocks"></b>Brokerage rows</div><div><b id="cfds"></b>CFD rows</div></section>
+<p id="detail"></p>
+<div id="ai" hidden>
+  <label><input id="sizes" type="checkbox" autocomplete="off"> Include quantities</label>
+  <p id="disclosure"></p>
+  <button id="insert" disabled>Add to draft</button>
+  <p id="result" role="status"></p>
+</div>
+<div id="controls" hidden><button id="refresh">Check now</button><button id="pause">Pause &amp; clear</button>
+<button id="show" hidden>Show tickers and quantities</button></div>
+<textarea readonly hidden autocomplete="off" spellcheck="false" id="data" aria-label="Private positions"></textarea>
+<button id="copy" hidden>Copy for any AI</button><p hidden id="copyState" role="status"></p>
+<p id="guide">Keep one Invest Home tab open. In ChatGPT, Claude or Gemini, open Position Check to add a draft.</p></main>
+<footer>Visible rows only. Cash excluded. Local checks about every 15 minutes. No automatic sending.</footer>
+<script src="connect.js"></script><script src="popup.js"></script></body></html>

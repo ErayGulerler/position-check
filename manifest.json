@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Position Check for Revolut Invest",
+  "description": "Check visible positions locally. Add a fresh snapshot to a ChatGPT, Claude or Gemini draft on request. Unofficial.",
+  "version": "1.2.0",
+  "minimum_chrome_version": "116",
+  "incognito": "not_allowed",
+  "permissions":["activeTab","scripting"],
+  "host_permissions":["https://invest.revolut.com/*"],
+  "icons":{"128":"icon.png"},
+  "commands":{"_execute_action":{"suggested_key":{"default":"Alt+Shift+P"}}},
+  "action": {"default_popup":"popup.html","default_title":"Position Check"},
+  "content_scripts": [
+    {
+      "matches":["https://invest.revolut.com/home"],
+      "js":["check.js","read.js"],
+      "world":"ISOLATED",
+      "all_frames":false,
+      "run_at":"document_idle"
+    }
+  ],
+  "content_security_policy":{"extension_pages":"default-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}
+}
