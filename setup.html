@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position Check · File settings</title><link rel="stylesheet" href="setup.css"></head>
+<body>
+<header><div class="wrap"><img src="icon.png" alt="" width="34" height="34"><strong>Position Check</strong><span>File settings</span></div></header>
+<main class="wrap">
+<p id="badge">CHECKING SETTINGS</p>
+<h1 id="title">Choose where to keep your portfolio</h1>
+<p id="lead">Local mode starts without a file. You control whether the extension saves a copy.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="scope">
+  <h2>What the file contains</h2>
+  <p>Tickers, <strong>quantities</strong>, CFD directions and the time of the last verified read. No prices, balances or login details.</p>
+  <p>Anyone with file access can read your positions. The file is plain JSON. Never use a shared folder or a code repository.</p>
+</div>
+<section id="helper" hidden>
+  <h2>One-time Windows setup</h2>
+  <p>This browser needs an optional local file helper. Download <strong>Position-Check-Helper-Windows.zip</strong> from the <a href="https://github.com/ErayGulerler/position-check/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">v2 release</a>. Review it and follow its instructions before connecting.</p>
+  <p>Use this extension ID during setup</p><code id="extensionId"></code>
+  <p>Connecting requests browser permission to talk to native apps. Only the Position Check helper is called. It updates the destination you configured on this computer.</p>
+</section>
+<section id="cloud">
+  <div class="line"><h2>Sync portfolio to a cloud folder</h2><span id="cloudTag"></span></div>
+  <p>Use a private folder already synced by Google Drive for desktop, OneDrive or another sync app. That app uploads the file and may keep previous versions. Position Check cannot verify the location or upload.</p>
+  <div class="buttons"><button id="cloudNew" disabled>Choose new cloud file</button><button id="cloudGrant" disabled hidden>Reauthorize file</button><button class="forget" id="cloudForget" disabled hidden>Disconnect cloud file</button></div>
+</section>
+<section id="local">
+  <div class="line"><h2>Optional local file for desktop AI</h2><span id="localTag"></span></div>
+  <p>Choose a private folder outside any cloud sync or backup. The optional desktop MCP reader can read this file. You can keep using local checks and AI drafts without linking a file.</p>
+  <div class="buttons"><button id="localNew" disabled>Choose new local file</button><button id="localGrant" disabled hidden>Reauthorize file</button><button class="forget" id="localForget" disabled hidden>Disconnect local file</button></div>
+</section>
+<aside><strong>Always use a new Position-Check.json file.</strong> Never replace an existing file in the save dialog. Linking a new file enables automatic updates to it about every 15 minutes while one verified Invest Home tab is open.</aside>
+<footer>Only the selected mode writes a file. Disconnecting stops writes to that file and forgets its link. Existing copies remain. If you linked a local file, local updates resume when cloud sync is off.</footer>
+</main><script src="file-store.js"></script><script src="setup.js"></script>
+</body></html>

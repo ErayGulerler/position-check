@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Position Check</title><link rel="stylesheet" href="popup.css"></head>
-<body><header>Position Check <span id="badge">LOCAL</span></header>
+<body><header>Position Check <span id="badge">v2</span></header>
+<section id="fileMode" aria-label="Portfolio sync">
+  <button type="button" id="cloudSwitch" role="switch" aria-checked="false" aria-describedby="cloudNote fileStatus" disabled>
+    Sync portfolio to a cloud folder <span aria-hidden="true"></span>
+  </button>
+  <p id="cloudNote">Updates tickers, quantities and CFD directions about every 15 minutes while Invest Home is open. Turning it off leaves saved copies.</p>
+  <div class="fileRow">
+    <strong id="modeName">Checking mode…</strong>
+    <button type="button" id="manageFiles">Manage files</button>
+  </div>
+  <p id="fileStatus" role="status" aria-atomic="true"></p>
+</section>
 <main><div id="state" role="status">Checking active tab…</div>
 <section id="counts" hidden><div><b id="stocks"></b>Brokerage rows</div><div><b id="cfds"></b>CFD rows</div></section>
 <p id="detail"></p>
@@ -15,5 +26,5 @@
 <textarea readonly hidden autocomplete="off" spellcheck="false" id="data" aria-label="Private positions"></textarea>
 <button id="copy" hidden>Copy for any AI</button><p hidden id="copyState" role="status"></p>
 <p id="guide">Keep one Invest Home tab open. In ChatGPT, Claude or Gemini, open Position Check to add a draft.</p></main>
-<footer>Visible rows only. Cash excluded. Local checks about every 15 minutes. No automatic sending.</footer>
-<script src="connect.js"></script><script src="popup.js"></script></body></html>
+<footer>Visible rows only. Cash excluded. You send AI drafts yourself.</footer>
+<script src="mode.js"></script><script src="connect.js"></script><script src="popup.js"></script></body></html>

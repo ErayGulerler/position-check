@@ -131,6 +131,49 @@ textarea {
   font: 12px/1.5 ui-monospace, Consolas, monospace;
 }
 footer { padding: 12px 20px 14px }
+#fileMode {
+  padding: 10px 20px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+#cloudSwitch, .fileRow { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+#cloudSwitch, #manageFiles {
+  min-height: 28px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  border-radius: 3px;
+  text-align: left;
+}
+#cloudSwitch { width: 100%; font-size: 14.5px; font-weight: 650 }
+#cloudSwitch span {
+  width: 42px;
+  height: 24px;
+  border-radius: 16px;
+  background: #617687;
+  padding: 3px;
+  flex: none;
+}
+#cloudSwitch span::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+}
+#cloudSwitch[aria-checked="true"] span { background: var(--teal) }
+#cloudSwitch[aria-checked="true"] span::before { transform: translateX(18px) }
+#cloudSwitch:enabled:hover span { box-shadow: 0 0 0 3px #c7e4df }
+#cloudSwitch:disabled span { opacity: .5 }
+#cloudNote, #fileStatus { margin-top: 3px; font-size: 12px; line-height: 1.4 }
+.fileRow { margin-top: 5px; font-size: 12px }
+#fileMode:has([aria-checked="true"]) #modeName { color: var(--teal) }
+#manageFiles { color: var(--teal); font-size: 12px; text-decoration: underline; text-underline-offset: 3px }
+#fileStatus[data-warning="true"] { color: #854200; font-weight: 550 }
+@media (prefers-reduced-motion: no-preference) {
+  #cloudSwitch span::before { transition: transform 120ms ease-out }
+}
 #ai { margin-top:14px; padding-top:14px; border-top:1px solid var(--line) }
 #ai label { display:flex; align-items:center; gap:7px; font-weight:600 }
 #sizes { width:16px; height:16px; accent-color:var(--teal) }
@@ -141,4 +184,6 @@ footer { padding: 12px 20px 14px }
 @media (forced-colors: active) {
   header::before { display: none }
   button { border-color: ButtonText }
+  #cloudSwitch span { outline: 1px solid ButtonText }
+  #cloudSwitch span::before { background: ButtonText; forced-color-adjust: none }
 }

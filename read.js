@@ -4,6 +4,7 @@
   const HOME = 'https://invest.revolut.com/home';
   const INTERVAL = 15 * 60 * 1000;
   const POPUP = chrome.runtime.getURL('popup.html');
+  const WORKER = chrome.runtime.getURL('sync.js');
   if (window !== window.top || location.href !== HOME) return;
   let timer, paused = false, unloaded = false, status = 'loading', lastAutomatic;
   const normal = text => String(text || '').replace(/[\u200b-\u200d\ufeff]/g,'').trim().replace(/\s+/g,' ');
@@ -53,8 +54,7 @@
     status = reason;
     lastAutomatic = undefined;
   }
-  // No positions are retained between checks. Only the toolbar's explicit reveal
-  // request receives instrument data, and only from a new successful read.
+  // Only fresh reads go to the popup or the extension's opt-in file writer.
   function sample(kind='automatic', retries=8) {
     if (paused || unloaded || location.href !== HOME || (kind === 'show' && document.hidden)) {
       clear(paused?'paused':'unavailable');
@@ -70,10 +70,14 @@
       status = 'verified';
       const result = {status, at:s.observed_at, lastAutomatic,
                       brokerage:s.brokerage.positions.length, cfds:s.cfds.positions.length};
-      if (kind === 'show' || kind === 'draft') {
+      if (kind === 'show' || kind === 'draft' || kind === 'file') {
         const small = p => ({ticker:p.ticker,quantity:p.quantity,...(p.direction?{direction:p.direction}:{})});
         result.positions = {observed_at:s.observed_at, brokerage:s.brokerage.positions.map(small),
                             cfds:s.cfds.positions.map(small)};
+      }
+      if (kind==='refresh' || (kind==='automatic' && !announced)) {
+        announced=true;
+        chrome.runtime.sendMessage?.({type:'ready'}).catch(()=>{});
       }
       return result;
     } catch {
@@ -82,7 +86,12 @@
       return {status};
     }
   }
+  let announced=false;
   chrome.runtime.onMessage.addListener((message,sender,reply)=>{
+    if (sender.id===chrome.runtime.id && sender.url===WORKER && !sender.tab && message?.kind==='file') {
+      reply(sample('file',0));
+      return;
+    }
     if (sender.id !== chrome.runtime.id || sender.url !== POPUP || sender.tab ||
         !['status','refresh','pause','show','draft'].includes(message?.kind)) return;
     if (message.kind === 'pause') { paused = true; clear('paused'); }
